@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SwiftMed — Smart Healthcare &amp; Medical Emergency</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emergency': '#C81E1E',
+        'on-emergency': '#FFFFFF',
+        'emergency-container': '#FEE2E2',
+        'on-emergency-container': '#7F1D1D',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-container': '#CCFBF1',
+        'on-success-container': '#134E4A',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#00429D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0A58CA',
+        'light-on-primary-container': '#CCD8FF',
+        'light-secondary': '#006781',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8FDFFF',
+        'light-on-secondary-container': '#00647D',
+        'light-tertiary': '#7F2B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A63B01',
+        'light-on-tertiary-container': '#FFCEBC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#DFE2F2',
+        'light-on-surface-variant': '#424653',
+        'light-outline': '#737785',
+        'light-outline-variant': '#C3C6D6',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#B0C6FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B0C6FF',
+        'dark-on-primary': '#002C6F',
+        'dark-primary-container': '#0A58CA',
+        'dark-on-primary-container': '#CCD8FF',
+        'dark-secondary': '#81D1F0',
+        'dark-on-secondary': '#003544',
+        'dark-secondary-container': '#006F8A',
+        'dark-on-secondary-container': '#BEEBFF',
+        'dark-tertiary': '#FFB599',
+        'dark-on-tertiary': '#5A1C00',
+        'dark-tertiary-container': '#A63B01',
+        'dark-on-tertiary-container': '#FFCEBC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#424653',
+        'dark-on-surface-variant': '#C3C6D6',
+        'dark-outline': '#8C909F',
+        'dark-outline-variant': '#424653',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#0958CA',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        '2xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[1024px] bg-light-surface flex flex-col pb-20" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Desktop Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">medical_services</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface leading-none" data-design-text-token="title-lg">SwiftMed</span>
+            <span class="font-body text-body-sm text-light-secondary" data-design-text-token="body-sm">Smart Healthcare</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg font-label text-label-md text-light-on-surface-variant">
+          <a href="#home" class="text-light-primary" data-design-text-token="label-md">Home</a>
+          <a href="#about" class="hover:text-light-on-surface" data-design-text-token="label-md">About</a>
+          <a href="#services" class="hover:text-light-on-surface" data-design-text-token="label-md">Services</a>
+          <a href="#doctors" class="hover:text-light-on-surface" data-design-text-token="label-md">Find Doctor</a>
+          <a href="#hospitals" class="hover:text-light-on-surface" data-design-text-token="label-md">Find Hospital</a>
+          <a href="#contact" class="hover:text-light-on-surface" data-design-text-token="label-md">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#login" class="px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-low text-light-primary font-label text-label-md">
+            <span data-design-text-token="label-md">Portals Login</span>
+          </a>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-lg bg-emergency text-on-emergency font-label text-label-md shadow-sm">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emergency</span>
+            <span data-design-text-token="label-md">Emergency / Ambulance</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-section">
+      <!-- Hero Section -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-xl shadow-sm grid grid-cols-12 gap-gutter-xl items-center">
+        <div class="col-span-7 flex flex-col gap-gutter-lg">
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="self-start inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+            <span data-design-text-token="label-sm">24/7 Rural &amp; Regional Healthcare Network</span>
+          </span>
+          <h1 class="font-headline text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+            Connecting You to the Right Care, Right on Time.
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+            Immediate access to verified doctors, live hospital ICU and general bed availability, rapid ambulance dispatch, and digital medical records for rural and underserved communities.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">stethoscope</span>
+              <span data-design-text-token="label-lg">Find a Doctor</span>
+            </button>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-lg bg-light-secondary text-light-on-secondary font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_hospital</span>
+              <span data-design-text-token="label-lg">Find a Hospital</span>
+            </button>
+            <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-lg bg-emergency text-on-emergency font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+              <span data-design-text-token="label-lg">Request Ambulance</span>
+            </button>
+          </div>
+        </div>
+        <div class="col-span-5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBGbxl0Ewaa7BnRtYODz7RveDdWM0-zSaJH4qo4Q5ePQCzpgw7q8JYPY9VKpHP_HA7N2oYWhFwd15JsgnOMMnZLVo-oXfTeb3qdvfnExFfe6RAKTV53IBsOqqEqfFESJ7HWosb39GXuEorAbuVt_SZNGLB-0VKpVzadbDJIvUPVX_LUyUyoxNpmjKeVd7jpolJMZo_KHLph8-Bh0wL5y8_8wqPquTxnrcquUPuG7speXo07_c184rJk" alt="Doctor consulting with a rural family on a tablet" class="w-full h-80 object-cover rounded-xl border border-light-outline-variant">
+        </div>
+      </section>
+
+      <!-- Healthcare Services -->
+      <section class="flex flex-col gap-gutter-lg">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Healthcare Services</h2>
+        <div class="grid grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="w-11 h-11 rounded-lg bg-light-surface-container-low text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">video_call</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Online Consultations</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Video visits with general physicians and specialists from home.</p>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="w-11 h-11 rounded-lg bg-emergency-container text-on-emergency-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">emergency</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">24/7 Emergency SOS</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Rapid ambulance dispatch with live GPS and ER bed reservation.</p>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="w-11 h-11 rounded-lg bg-light-surface-container-low text-light-secondary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bed</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Hospital Bed Tracker</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Real-time ICU, general, private, and emergency bed availability.</p>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="w-11 h-11 rounded-lg bg-light-surface-container-low text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">description</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Digital Rx &amp; Payments</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Verified prescriptions, medical history, and Razorpay billing.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Doctor Discovery -->
+      <section class="flex flex-col gap-gutter-lg">
+        <div class="flex items-baseline justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Featured Verified Doctors</h2>
+          <a href="#all-doctors" class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">View all doctors</a>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBt4kaS6G8lLN02YydQAxXQCwXM-Rg_fl3aRCqE-VMS0f3jCtLvtD44C_fGb9nAyQX_UG9meEU4fQqUgqVRGAIUTqGkLCWzNv-EdR7si80zxKGSyk-ildtqJ_FcJMK41XPpnFclwsyueWbRYCYDt9h-vzhu0Mmw6jZf1IgF03sJiPYxfTT-o3YiiZqTbbCEd2Nzlpakv483zvWyfKmYaJoBiUiPvPb4FDl6Tyic_iuDRGTA5Ymhg" alt="Dr. Ananya Sharma" class="w-14 h-14 rounded-full object-cover border border-light-outline-variant shrink-0">
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Dr. Ananya Sharma</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">General Physician · MBBS, MD · 9 yrs</p>
+                <p class="font-body text-body-sm text-light-secondary" data-design-text-token="body-sm">District General Hospital</p>
+              </div>
+            </header>
+            <div class="flex items-center justify-between bg-light-surface-container-low rounded-lg px-gutter-md py-gutter-sm">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Video &amp; Clinic</span>
+              <span class="font-title text-title-sm text-light-on-surface tabular-nums" data-design-text-token="title-sm">₹350</span>
+            </div>
+            <button type="button" class="w-full py-gutter-sm rounded-lg bg-light-primary text-light-on-primary font-label text-label-md">
+              <span data-design-text-token="label-md">Book Appointment</span>
+            </button>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsDSbCyEBCQ1WkW27ZV888kFN_vQRt2XvI-PqhpQqdRj5qiW7TaWpuAWPC3DoOyxkAEFaoYzQE7h8ALmxXf3ud7KmdA59-t_sTOb1DMQR9W_mYRBkmDfFROBLSnlC3cWvHv_mBImAv-yMIHu5CkXrfdtPt9bpkqklF431NWL7Hc14Go0TwNKA5jrUfveLCEVH3kSpmL0njecPiecgXX71Fdu0kx7eS6P-rtS4Y3zfg-rG5d9vr5Q" alt="Dr. Rajesh Nair" class="w-14 h-14 rounded-full object-cover border border-light-outline-variant shrink-0">
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Dr. Rajesh Nair</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Cardiologist · MD, DM · 14 yrs</p>
+                <p class="font-body text-body-sm text-light-secondary" data-design-text-token="body-sm">District General Hospital</p>
+              </div>
+            </header>
+            <div class="flex items-center justify-between bg-light-surface-container-low rounded-lg px-gutter-md py-gutter-sm">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Video &amp; Clinic</span>
+              <span class="font-title text-title-sm text-light-on-surface tabular-nums" data-design-text-token="title-sm">₹600</span>
+            </div>
+            <button type="button" class="w-full py-gutter-sm rounded-lg bg-light-primary text-light-on-primary font-label text-label-md">
+              <span data-design-text-token="label-md">Book Appointment</span>
+            </button>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDxqD7J-MPFdF8T3QKYrrU7xTakdgBvXRjbdcdQRY9yzMv7WqL1VvAgp6RA1KTnnW4f_VQ8arhNBfoduqM375N_-R_bPyVh8Ua3ElmtUuGQE7OnbrS1kzOiC73Ov5Y3s7D_rrAfiOxJfvTYwO6SyzTv3-pnmIprDmy57t8lKrpnfQxdgWd0WV0KupF6KJvjcq8wq1PX6Yh5UL6quqS2YpMrz6-j2DMue5mxIV7AFH2mU2q8Z94" alt="Dr. Meera Patel" class="w-14 h-14 rounded-full object-cover border border-light-outline-variant shrink-0">
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Dr. Meera Patel</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Pediatrician · MBBS, DCH · 7 yrs</p>
+                <p class="font-body text-body-sm text-light-secondary" data-design-text-token="body-sm">Community Health Center</p>
+              </div>
+            </header>
+            <div class="flex items-center justify-between bg-light-surface-container-low rounded-lg px-gutter-md py-gutter-sm">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">In-Clinic Today</span>
+              <span class="font-title text-title-sm text-light-on-surface tabular-nums" data-design-text-token="title-sm">₹300</span>
+            </div>
+            <button type="button" class="w-full py-gutter-sm rounded-lg bg-light-primary text-light-on-primary font-label text-label-md">
+              <span data-design-text-token="label-md">Book Appointment</span>
+            </button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-xl flex items-center justify-between gap-gutter-lg">
+        <div>
+          <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">SwiftMed</span>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Connecting You to the Right Care, Right on Time.</p>
+        </div>
+        <div class="flex items-center gap-gutter-lg font-label text-label-md text-light-primary">
+          <a href="#patient-login" data-design-text-token="label-md">Patient Login</a>
+          <a href="#doctor-login" data-design-text-token="label-md">Doctor Login</a>
+          <a href="#admin-login" data-design-text-token="label-md">Admin Login</a>
+          <a href="#contact" data-design-text-token="label-md">Emergency Helpline: 108</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating SwiftBot -->
+    <button type="button" aria-label="Open SwiftBot assistant" class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-secondary text-light-on-secondary shadow-md">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">smart_toy</span>
+      <span class="font-label text-label-md" data-design-text-token="label-md">Ask SwiftBot</span>
+    </button>
+  </div>
+
+
+</body></html>

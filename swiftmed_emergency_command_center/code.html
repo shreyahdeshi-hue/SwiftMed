@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Command Center — SwiftMed</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emergency': '#C81E1E',
+        'on-emergency': '#FFFFFF',
+        'emergency-container': '#FEE2E2',
+        'on-emergency-container': '#7F1D1D',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-container': '#CCFBF1',
+        'on-success-container': '#134E4A',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#00429D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0A58CA',
+        'light-on-primary-container': '#CCD8FF',
+        'light-secondary': '#006781',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8FDFFF',
+        'light-on-secondary-container': '#00647D',
+        'light-tertiary': '#7F2B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A63B01',
+        'light-on-tertiary-container': '#FFCEBC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#DFE2F2',
+        'light-on-surface-variant': '#424653',
+        'light-outline': '#737785',
+        'light-outline-variant': '#C3C6D6',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#B0C6FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B0C6FF',
+        'dark-on-primary': '#002C6F',
+        'dark-primary-container': '#0A58CA',
+        'dark-on-primary-container': '#CCD8FF',
+        'dark-secondary': '#81D1F0',
+        'dark-on-secondary': '#003544',
+        'dark-secondary-container': '#006F8A',
+        'dark-on-secondary-container': '#BEEBFF',
+        'dark-tertiary': '#FFB599',
+        'dark-on-tertiary': '#5A1C00',
+        'dark-tertiary-container': '#A63B01',
+        'dark-on-tertiary-container': '#FFCEBC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#424653',
+        'dark-on-surface-variant': '#C3C6D6',
+        'dark-outline': '#8C909F',
+        'dark-outline-variant': '#424653',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#0958CA',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        '2xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Contextual Emergency Header -->
+    <header class="sticky top-0 z-30 bg-emergency text-on-emergency px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" aria-label="Go back" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-on-emergency/15 text-on-emergency">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </button>
+        <div>
+          <h1 class="font-headline text-title-lg leading-tight" data-design-text-token="title-lg">Emergency Command</h1>
+          <p class="font-body text-body-sm opacity-90" data-design-text-token="body-sm">Live Dispatch &amp; Bed Coordination</p>
+        </div>
+      </div>
+      <span class="px-gutter-sm py-gutter-xs rounded-full bg-on-emergency text-emergency font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+        2 Active
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-section">
+      <!-- Live Telemetry Summary -->
+      <section class="grid grid-cols-3 gap-gutter-sm">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md text-center">
+          <span class="block font-headline text-headline-md text-emergency tabular-nums" data-design-text-token="headline-md">1</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Critical</span>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md text-center">
+          <span class="block font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">4</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Ambulances</span>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md text-center">
+          <span class="block font-headline text-headline-md text-success tabular-nums" data-design-text-token="headline-md">7</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">ICU Beds</span>
+        </div>
+      </section>
+
+      <!-- Active Critical Emergency Case -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between">
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Active Dispatch</h2>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">CASE #EM-904</span>
+        </div>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-emergency-container text-on-emergency-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Critical Priority</span>
+              </span>
+              <h3 class="font-title text-title-lg text-light-on-surface mt-2" data-design-text-token="title-lg">Ramesh Kumar, 58</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Acute Chest Pain · Cardiac Triage</p>
+            </div>
+            <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums shrink-0">
+              <span data-design-text-token="label-sm">ETA 6 min</span>
+            </span>
+          </header>
+
+          <!-- Coordination Details Grid -->
+          <div class="bg-light-surface-container-low rounded-lg p-gutter-md grid grid-cols-1 gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-title-md text-emergency" aria-hidden="true">location_on</span>
+                Location
+              </span>
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">NH-44, Km 18, Rampur</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">local_shipping</span>
+                Ambulance
+              </span>
+              <span class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">ALS Unit AMB-04 · En Route</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">local_hospital</span>
+                Hospital
+              </span>
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">District General Hospital</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">stethoscope</span>
+                Doctor
+              </span>
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Dr. Rajesh Nair (Cardiology)</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">bed</span>
+                Bed Status
+              </span>
+              <span class="font-label text-label-md text-success tabular-nums" data-design-text-token="label-md">ICU Bed #04 Reserved (3 Free)</span>
+            </div>
+          </div>
+
+          <!-- Response Flow Progress -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Coordination Progress</span>
+            <div class="grid grid-cols-4 gap-gutter-xs">
+              <div class="h-1.5 rounded-full bg-success"></div>
+              <div class="h-1.5 rounded-full bg-success"></div>
+              <div class="h-1.5 rounded-full bg-light-primary"></div>
+              <div class="h-1.5 rounded-full bg-light-surface-variant"></div>
+            </div>
+            <div class="flex justify-between font-body text-body-sm text-light-on-surface-variant">
+              <span data-design-text-token="body-sm">Ambulance</span>
+              <span data-design-text-token="body-sm">Hospital</span>
+              <span data-design-text-token="body-sm">Doctor</span>
+              <span data-design-text-token="body-sm">Treatment</span>
+            </div>
+          </div>
+
+          <footer class="flex items-center gap-gutter-sm">
+            <button type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-lg bg-light-primary text-light-on-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">phone_in_talk</span>
+              <span data-design-text-token="label-md">Call Ambulance</span>
+            </button>
+            <button type="button" class="px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-low text-light-primary font-label text-label-md">
+              <span data-design-text-token="label-md">Update Bed</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Secondary Case -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Queued Cases</h2>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">High Priority</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">#EM-905</span>
+            </div>
+            <h3 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Priya Devi · Maternal Care</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Unit AMB-07 · ETA 12 min · Community Clinic</p>
+          </div>
+          <button type="button" class="px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-low text-light-primary font-label text-label-md shrink-0">
+            <span data-design-text-token="label-md">Inspect</span>
+          </button>
+        </article>
+      </section>
+    </main>
+
+    <!-- Bottom Emergency Trigger -->
+    <div class="sticky bottom-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-gutter-md">
+      <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="w-full flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-lg bg-emergency text-on-emergency font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_alert</span>
+        <span data-design-text-token="label-lg">Dispatch New Ambulance</span>
+      </button>
+    </div>
+  </div>
+
+
+</body></html>
