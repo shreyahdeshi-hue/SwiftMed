@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rural Emergency SOS — SwiftMed</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1976D2',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#00315F',
+        'primary-hover': '#005FAF',
+        'secondary': '#14B8A6',
+        'on-secondary': '#00201C',
+        'secondary-container': '#E6FAF7',
+        'on-secondary-container': '#003731',
+        'accent': '#22C55E',
+        'on-accent': '#002109',
+        'accent-container': '#E8F9EE',
+        'on-accent-container': '#003915',
+        'emergency': '#DC2626',
+        'on-emergency': '#FFFFFF',
+        'emergency-container': '#FFEDEA',
+        'on-emergency-container': '#690005',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#512400',
+        'surface': '#FFFFFF',
+        'on-surface': '#172B4D',
+        'surface-secondary': '#F0F7FF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#EFF4FB',
+        'surface-container-high': '#E2ECF8',
+        'on-surface-variant': '#414E66',
+        'outline': '#717E95',
+        'outline-variant': '#DDE5F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-secondary text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="h-16 bg-emergency text-on-emergency px-6 flex items-center justify-between">
+      <a href="../public-home/HomePage.html" class="flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">emergency</span>
+        <span class="font-headline text-title-lg" data-design-text-token="title-lg">SwiftMed Emergency SOS</span>
+      </a>
+      <a href="../emergency-contacts/EmergencyHelplineDirectory.html" class="font-label text-label-md text-on-emergency underline" data-design-text-token="label-md">Helpline 108 / 102</a>
+    </header>
+
+    <main class="flex-1 p-6 max-w-3xl w-full mx-auto flex flex-col justify-center gap-6">
+      <section class="bg-surface rounded-xl border-2 border-emergency p-8 shadow-sm flex flex-col items-center text-center gap-5">
+        <a href="../emergency-live-map/LiveAmbulanceTracker.html" class="w-36 h-36 rounded-full bg-emergency text-on-emergency shadow-lg flex flex-col items-center justify-center gap-1">
+          <span class="material-symbols-outlined text-5xl" aria-hidden="true">sos</span>
+          <span class="font-headline text-title-md" data-design-text-token="title-md">SEND SOS</span>
+        </a>
+        <div>
+          <h1 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">One-Tap Rural Ambulance Dispatch</h1>
+          <p class="font-body text-body-lg text-on-surface-variant mt-1" data-design-text-token="body-lg">Detected Location: Hunsur–Mysuru Road, Near Bilikere PHC (GPS Active)</p>
+        </div>
+
+        <div class="w-full grid grid-cols-2 sm:grid-cols-3 gap-3 text-left">
+          <a href="../emergency-dispatch/AmbulanceDispatchConsole.html" class="p-3.5 rounded-lg border-2 border-emergency bg-surface text-emergency font-label text-label-md text-center" data-design-text-token="label-md">Chest Pain / Cardiac</a>
+          <a href="../emergency-dispatch/AmbulanceDispatchConsole.html" class="p-3.5 rounded-lg border border-outline-variant bg-surface text-on-surface font-label text-label-md text-center" data-design-text-token="label-md">Road Accident</a>
+          <a href="../emergency-dispatch/AmbulanceDispatchConsole.html" class="p-3.5 rounded-lg border border-outline-variant bg-surface text-on-surface font-label text-label-md text-center" data-design-text-token="label-md">Maternity / Labor</a>
+          <a href="../emergency-dispatch/AmbulanceDispatchConsole.html" class="p-3.5 rounded-lg border border-outline-variant bg-surface text-on-surface font-label text-label-md text-center" data-design-text-token="label-md">Snakebite / Poison</a>
+          <a href="../emergency-dispatch/AmbulanceDispatchConsole.html" class="p-3.5 rounded-lg border border-outline-variant bg-surface text-on-surface font-label text-label-md text-center" data-design-text-token="label-md">Stroke / Unconscious</a>
+          <a href="../emergency-dispatch/AmbulanceDispatchConsole.html" class="p-3.5 rounded-lg border border-outline-variant bg-surface text-on-surface font-label text-label-md text-center" data-design-text-token="label-md">High Fever / Child</a>
+        </div>
+
+        <a href="../emergency-live-map/LiveAmbulanceTracker.html" class="w-full py-4 rounded-md bg-emergency text-on-emergency font-label text-label-lg text-center" data-design-text-token="label-lg">Dispatch Nearest Ambulance Now</a>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

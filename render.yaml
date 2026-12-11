@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: swiftmed
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev --prefix frontend && npm run build --prefix frontend && npm install --omit=dev --prefix backend
+    startCommand: npm start --prefix backend
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: CLIENT_URL
+        sync: false
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 24h

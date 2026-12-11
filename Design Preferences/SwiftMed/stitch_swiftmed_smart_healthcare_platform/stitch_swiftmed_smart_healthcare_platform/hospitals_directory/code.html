@@ -1,0 +1,306 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospitals Directory — SwiftMed</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1976D2',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#00315F',
+        'primary-hover': '#005FAF',
+        'secondary': '#14B8A6',
+        'on-secondary': '#00201C',
+        'secondary-container': '#E6FAF7',
+        'on-secondary-container': '#003731',
+        'accent': '#22C55E',
+        'on-accent': '#002109',
+        'accent-container': '#E8F9EE',
+        'on-accent-container': '#003915',
+        'emergency': '#DC2626',
+        'on-emergency': '#FFFFFF',
+        'emergency-container': '#FFEDEA',
+        'on-emergency-container': '#690005',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#512400',
+        'surface': '#FFFFFF',
+        'on-surface': '#172B4D',
+        'surface-secondary': '#F0F7FF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#EFF4FB',
+        'surface-container-high': '#E2ECF8',
+        'on-surface-variant': '#414E66',
+        'outline': '#717E95',
+        'outline-variant': '#DDE5F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Public Navigation -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-6">
+        <a href="../public-home/HomePage.html" class="flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">local_hospital</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-on-surface leading-none" data-design-text-token="title-lg">SwiftMed</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Smart Healthcare</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-6">
+          <a href="../public-home/HomePage.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="../public-home/HomePage.html#about" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">About</a>
+          <a href="../public-hospitals/HospitalsDirectory.html" class="font-label text-label-lg text-primary border-b-2 border-primary py-1" data-design-text-token="label-lg">Hospitals</a>
+          <a href="../public-home/HomePage.html#departments" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Departments</a>
+          <a href="../public-doctors/FindDoctors.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Find Doctors</a>
+          <a href="#contact" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="../public-login/PortalLoginSelection.html" class="px-4 py-2.5 rounded-md text-primary border border-outline-variant hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Login</a>
+          <a href="../public-login/PortalLoginSelection.html" class="hidden sm:inline-flex px-4 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Register</a>
+          <a href="../public-emergency/EmergencyAssistance.html" data-component-id="button-emergency" data-component-type="button" data-component-variant="destructive" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-emergency text-on-emergency hover:opacity-90 font-label text-label-lg transition-opacity duration-state-change shadow-sm">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">emergency</span>
+            <span data-design-text-token="label-lg">Emergency</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-surface-secondary">
+      <!-- Page Header & Filters -->
+      <section class="bg-surface border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col gap-6">
+          <div>
+            <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Hospitals Directory</h1>
+            <p class="font-body text-body-lg text-on-surface-variant mt-1" data-design-text-token="body-lg">Find verified hospitals, rural health centers, ICU beds, and 24/7 emergency facilities near you.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 bg-surface-container-low p-4 rounded-lg border border-outline-variant">
+            <div class="md:col-span-5 relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-xl pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" aria-label="Search hospital name" placeholder="Search hospital name or facility..." class="w-full pl-11 pr-4 py-2.5 rounded-md bg-surface border border-outline-variant font-body text-body-md focus:border-primary focus:ring-0">
+            </div>
+            <div class="md:col-span-3">
+              <select aria-label="Filter by location" class="w-full px-4 py-2.5 rounded-md bg-surface border border-outline-variant font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                <option>All Locations</option>
+                <option>Mysuru City</option>
+                <option>Mandya Rural</option>
+                <option>Nanjangud</option>
+                <option>Hunsur</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <select aria-label="Emergency filter" class="w-full px-4 py-2.5 rounded-md bg-surface border border-outline-variant font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                <option>All Services</option>
+                <option>24/7 Emergency</option>
+                <option>ICU Available</option>
+                <option>Ambulance Fleet</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <button type="button" class="w-full py-2.5 px-4 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Apply Filters</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hospital Cards Grid -->
+      <section class="max-w-7xl mx-auto px-6 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+
+          <!-- Hospital 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-lg border border-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD3HkCMBntbX78PZGG7ZRVYCAuEqwvTJUy-_g5kXTnEXmyoRJrlNEomSNUp8bnb-Tf-5asuMPJYtY-d61Qt5da1eyK2A0tT9OklNmHBF8QZM-U17Z0dPJA-wC75TTVEIQBxbjdxzJMp3IvFg0TPi0plINhwrdIXIy9nFyqjYxBPpJoqxKKSf7qxg8fHaJ7mqQD4xm4Y5FipUy1QXTdIIxtR9PBlGpR-aybETHcakKrphQKtY7cnqkB9ewG5" alt="District General Hospital Mysuru" class="w-full h-48 object-cover">
+              <div class="p-6 flex flex-col gap-4">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-full bg-emergency-container text-on-emergency-container font-label text-label-md" data-design-text-token="label-md">24/7 Emergency</span>
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">3.2 km away</span>
+                </div>
+                <div>
+                  <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">District General Hospital</h2>
+                  <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">Irwin Road, Mysuru, Karnataka 570001</p>
+                </div>
+                <div class="flex flex-col gap-2 text-body-md text-on-surface-variant">
+                  <p data-design-text-token="body-md"><strong class="text-on-surface">Departments:</strong> Cardiology, Pediatrics, General Medicine, Trauma</p>
+                  <p data-design-text-token="body-md"><strong class="text-on-surface">Facilities:</strong> 24 ICU Beds, Blood Bank, Digital X-Ray, 4 Ambulances</p>
+                  <p class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">Helpline: +91 821 244 8800</p>
+                </div>
+              </div>
+            </div>
+            <footer class="px-6 pb-6 pt-3 border-t border-outline-variant flex items-center gap-3">
+              <a href="../public-doctors/FindDoctors.html" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">View Details</a>
+              <a href="../public-emergency/EmergencyAssistance.html" class="px-4 py-2.5 rounded-md bg-emergency-container text-on-emergency-container hover:bg-emergency hover:text-on-emergency font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Emergency</a>
+            </footer>
+          </article>
+
+          <!-- Hospital 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-lg border border-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAmTuqGGWq7w4JRkP6tnBAjtAADCujm4J3nKEbnMGtKsUSqrCad_v2n2yLUQ0rwMUzHeCYnIlRe1ygw9pcbcirElPcKBIJfWPMz8I8kYOXhjh_Mhmv6Yr5VtJzQebJOuadGrKkwd1swiqOs21rYm9QF6fOWEQvVQjvQrDkN9CcueaS8Utk3ZCH5DP_reRjdTaTPkxHrDeQ6Rk8p_jpSU9Qm09oT7Dpd-cW41702MUUJtjFlnOvbhRxe1H9SJ2vy4g" alt="Cauvery Rural Community Health Center" class="w-full h-48 object-cover">
+              <div class="p-6 flex flex-col gap-4">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-md" data-design-text-token="label-md">Ambulance Ready</span>
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">5.8 km away</span>
+                </div>
+                <div>
+                  <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Cauvery Rural Health Center</h2>
+                  <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">Mandya Rural Highway, Srirangapatna 571438</p>
+                </div>
+                <div class="flex flex-col gap-2 text-body-md text-on-surface-variant">
+                  <p data-design-text-token="body-md"><strong class="text-on-surface">Departments:</strong> General Medicine, Gynecology, ENT, Pediatrics</p>
+                  <p data-design-text-token="body-md"><strong class="text-on-surface">Facilities:</strong> Maternity Ward, Pathology Lab, Pharmacy, 2 Ambulances</p>
+                  <p class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">Helpline: +91 823 625 4110</p>
+                </div>
+              </div>
+            </div>
+            <footer class="px-6 pb-6 pt-3 border-t border-outline-variant flex items-center gap-3">
+              <a href="../public-doctors/FindDoctors.html" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">View Details</a>
+              <a href="../public-emergency/EmergencyAssistance.html" class="px-4 py-2.5 rounded-md bg-emergency-container text-on-emergency-container hover:bg-emergency hover:text-on-emergency font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Emergency</a>
+            </footer>
+          </article>
+
+          <!-- Hospital 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-lg border border-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDngYV2m45UpKQzSRR5fRM3c_A4xQP9aQbBMSBES2WYQoLwATXvpP4QXuaRkOWpvuX0ClKDCRFIfz4vfFcfuFcA--iHDH11DCJUtVYZkrJlDzeu5WsI7s-ouqGP5nTL3JiWjkbyXlvl9YeucoHz1m6va0nyD8RPimIihdToKghxlHYz3qKLvUQTwRKJtXLV7byA6LSPpjRVyDpEbfmLMYPjzugqujV03oO2B2_JFyZrOimr4xB8BExtZ_zM" alt="Nandi Multi-Specialty Hospital" class="w-full h-48 object-cover">
+              <div class="p-6 flex flex-col gap-4">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-full bg-emergency-container text-on-emergency-container font-label text-label-md" data-design-text-token="label-md">24/7 Emergency</span>
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">8.4 km away</span>
+                </div>
+                <div>
+                  <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Nandi Multi-Specialty Hospital</h2>
+                  <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">Kuvempunagar Main Rd, Mysuru 570023</p>
+                </div>
+                <div class="flex flex-col gap-2 text-body-md text-on-surface-variant">
+                  <p data-design-text-token="body-md"><strong class="text-on-surface">Departments:</strong> Neurology, Orthopedics, Cardiology, Surgery</p>
+                  <p data-design-text-token="body-md"><strong class="text-on-surface">Facilities:</strong> 32 ICU Beds, MRI &amp; CT Scan, Cath Lab, 5 Ambulances</p>
+                  <p class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">Helpline: +91 821 256 9000</p>
+                </div>
+              </div>
+            </div>
+            <footer class="px-6 pb-6 pt-3 border-t border-outline-variant flex items-center gap-3">
+              <a href="../public-doctors/FindDoctors.html" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">View Details</a>
+              <a href="../public-emergency/EmergencyAssistance.html" class="px-4 py-2.5 rounded-md bg-emergency-container text-on-emergency-container hover:bg-emergency hover:text-on-emergency font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Emergency</a>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer id="contact" class="bg-surface-container-low border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">local_hospital</span>
+            </div>
+            <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">SwiftMed</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Smart Healthcare &amp; Medical Emergency Management System serving rural and urban families.</p>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Quick Links</h3>
+          <a href="../public-hospitals/HospitalsDirectory.html" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Hospitals Directory</a>
+          <a href="../public-doctors/FindDoctors.html" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Find Doctors</a>
+          <a href="../public-emergency/EmergencyAssistance.html" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Emergency Assistance</a>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">User Portals</h3>
+          <a href="../public-login/PortalLoginSelection.html" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Patient Portal</a>
+          <a href="../public-login/PortalLoginSelection.html" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Doctor Portal</a>
+          <a href="../public-login/PortalLoginSelection.html" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Admin Portals</a>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">24/7 Helpline</h3>
+          <p class="font-mono text-mono-md text-emergency tabular-nums" data-design-text-token="mono-md">Emergency: 112 / 108</p>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">care@swiftmed.health</p>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Mysuru &amp; Rural Karnataka Network</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

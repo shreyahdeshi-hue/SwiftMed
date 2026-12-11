@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Doctors — SwiftMed</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1976D2',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#00315F',
+        'primary-hover': '#005FAF',
+        'secondary': '#14B8A6',
+        'on-secondary': '#00201C',
+        'secondary-container': '#E6FAF7',
+        'on-secondary-container': '#003731',
+        'accent': '#22C55E',
+        'on-accent': '#002109',
+        'accent-container': '#E8F9EE',
+        'on-accent-container': '#003915',
+        'emergency': '#DC2626',
+        'on-emergency': '#FFFFFF',
+        'emergency-container': '#FFEDEA',
+        'on-emergency-container': '#690005',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#512400',
+        'surface': '#FFFFFF',
+        'on-surface': '#172B4D',
+        'surface-secondary': '#F0F7FF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#EFF4FB',
+        'surface-container-high': '#E2ECF8',
+        'on-surface-variant': '#414E66',
+        'outline': '#717E95',
+        'outline-variant': '#DDE5F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-secondary text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <aside class="w-64 shrink-0 bg-surface border-r border-outline-variant min-h-[1024px] hidden lg:flex flex-col justify-between p-4" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <a href="../public-home/HomePage.html" class="flex items-center gap-3 px-2 py-1">
+          <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-xl" aria-hidden="true">local_hospital</span></div>
+          <div><span class="font-headline text-title-lg text-on-surface block leading-none" data-design-text-token="title-lg">SwiftMed</span><span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Dept Admin</span></div>
+        </a>
+        <nav aria-label="Department Admin Sidebar" class="flex flex-col gap-1">
+          <a href="../dept-admin-dashboard/DeptAdminDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg"><span class="material-symbols-outlined text-xl" aria-hidden="true">dashboard</span><span>Dashboard</span></a>
+          <a href="../dept-admin-profile/DeptProfile.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg"><span class="material-symbols-outlined text-xl" aria-hidden="true">apartment</span><span>Dept Profile</span></a>
+          <a href="../dept-admin-doctors/ManageDoctors.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-lg" data-design-text-token="label-lg"><span class="material-symbols-outlined text-xl" aria-hidden="true">stethoscope</span><span>Manage Doctors</span></a>
+          <a href="../dept-admin-appointments/DeptManageAppointments.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg"><span class="material-symbols-outlined text-xl" aria-hidden="true">event_note</span><span>Appointments</span></a>
+          <a href="../dept-admin-rooms/RoomManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg"><span class="material-symbols-outlined text-xl" aria-hidden="true">bed</span><span>Room Management</span></a>
+          <a href="../dept-admin-room-availability/RoomAvailability.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg"><span class="material-symbols-outlined text-xl" aria-hidden="true">grid_view</span><span>Room Availability</span></a>
+          <a href="../dept-admin-room-requests/RoomAllotmentRequests.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg"><span class="material-symbols-outlined text-xl" aria-hidden="true">assignment_ind</span><span>Allotment Requests</span></a>
+          <a href="../dept-admin-emergency/DeptEmergencyRequests.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg"><span class="material-symbols-outlined text-xl" aria-hidden="true">emergency</span><span>Emergency Alerts</span></a>
+          <a href="../dept-admin-ambulance/DeptAmbulanceManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg"><span class="material-symbols-outlined text-xl" aria-hidden="true">ambulance</span><span>Ambulances</span></a>
+          <a href="../dept-admin-notifications/DeptNotifications.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg"><span class="material-symbols-outlined text-xl" aria-hidden="true">notifications</span><span>Notifications</span></a>
+        </nav>
+      </div>
+      <a href="../public-login/PortalLoginSelection.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg"><span class="material-symbols-outlined text-xl" aria-hidden="true">logout</span><span>Logout</span></a>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-surface border-b border-outline-variant px-6 flex items-center justify-between">
+        <h1 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Manage Cardiology Doctors</h1>
+        <a href="../dept-admin-doctor-add/AddDoctor.html" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md flex items-center gap-1.5" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">person_add</span>
+          <span>Add Doctor</span>
+        </a>
+      </header>
+
+      <main class="flex-1 p-6 max-w-7xl w-full mx-auto flex flex-col gap-5">
+        <div class="bg-surface rounded-xl border border-outline-variant p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <input type="search" placeholder="Search doctor by name, qualification, or specialization..." class="flex-1 min-w-64 px-4 py-2.5 rounded-md border border-outline-variant font-body text-body-md focus:border-primary focus:ring-0">
+          <select class="px-4 py-2.5 rounded-md border border-outline-variant bg-surface font-body text-body-md focus:border-primary focus:ring-0">
+            <option>All Status (12)</option>
+            <option>Active (10)</option>
+            <option>Inactive (2)</option>
+          </select>
+        </div>
+
+        <section class="bg-surface rounded-xl border border-outline-variant shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container-low">
+                <th class="py-3.5 px-4 font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Doctor</th>
+                <th class="py-3.5 px-4 font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Specialization</th>
+                <th class="py-3.5 px-4 font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Exp.</th>
+                <th class="py-3.5 px-4 font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Fee</th>
+                <th class="py-3.5 px-4 font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Availability</th>
+                <th class="py-3.5 px-4 font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Status</th>
+                <th class="py-3.5 px-4 font-label text-label-md text-on-surface-variant text-right whitespace-nowrap" data-design-text-token="label-md">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="py-3.5 px-4 whitespace-nowrap">
+                  <div class="flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMBXXL-RB9r34pdvkpa-9b9kQFsDJ-Rt6Y5GzOWHIwdGAbq0lESqYUcfeFw9TgleZMGAxgY8EENrfAZK23C5vYI5_VgHBaQ9jLIs3EdV0zXXo9vr8y2ogRXBBDAC0V0niF8RVaWH1lGNlTEy2ts3XFWMG_PA0T398LBvI4pcc260XF1UQhZtoxK-6r0QSXSPnhnhY5-fxMu4yTsQ-xD1PjjZ6dK8QZWqAbiMze-bJk0cJJZtdi" alt="Dr. Ananya Rao" class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0">
+                    <div>
+                      <p class="font-label text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">Dr. Ananya Rao</p>
+                      <p class="font-mono text-label-sm text-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">DOC-1042</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4 whitespace-nowrap">
+                  <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Senior Cardiologist</p>
+                  <p class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">MD, DM (Cardiology)</p>
+                </td>
+                <td class="py-3.5 px-4 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-md">12 yrs</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-md">₹500</td>
+                <td class="py-3.5 px-4 font-body text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Mon–Sat · 09:00–14:00</td>
+                <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">Active</span></td>
+                <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-2">
+                    <a href="../dept-admin-doctor-details/DeptDoctorDetails.html" class="px-2.5 py-1.5 rounded-md border border-outline-variant font-label text-label-sm text-on-surface" data-design-text-token="label-sm">View</a>
+                    <a href="../dept-admin-doctor-edit/EditDoctor.html" class="px-2.5 py-1.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Edit</a>
+                    <button type="button" class="px-2.5 py-1.5 rounded-md border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Deactivate</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 whitespace-nowrap">
+                  <div class="flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBO93Zd39uvLXQS2H9tTcviAcgwtDFmkasme5rkZtSmWoBhBSjuz06eHNo-mElwpfUmHXJKny-2TPtXiYsWbrbRE2LM1PxVbe_pdx9KvSgdMpIjJ1ViGuKCSIRmUS2ZAk54A-CkT33epFDwf9G-hprGPtheqMTn5F3F6FtRZvjjNugjJUBq-25XI1Bs9i_n-ltKLPSlWlyhM00MMmWwTng5iavvpwdHExTBDdtnvFk2GiW7m-MYcQ" alt="Dr. Arvind Menon" class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0">
+                    <div>
+                      <p class="font-label text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">Dr. Arvind Menon</p>
+                      <p class="font-mono text-label-sm text-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">DOC-1088</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4 whitespace-nowrap">
+                  <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Interventional Cardiologist</p>
+                  <p class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">MBBS, DM (Cardiology)</p>
+                </td>
+                <td class="py-3.5 px-4 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-md">9 yrs</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-md">₹600</td>
+                <td class="py-3.5 px-4 font-body text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Mon–Fri · 14:00–19:00</td>
+                <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">Active</span></td>
+                <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-2">
+                    <a href="../dept-admin-doctor-details/DeptDoctorDetails.html" class="px-2.5 py-1.5 rounded-md border border-outline-variant font-label text-label-sm text-on-surface" data-design-text-token="label-sm">View</a>
+                    <a href="../dept-admin-doctor-edit/EditDoctor.html" class="px-2.5 py-1.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Edit</a>
+                    <button type="button" class="px-2.5 py-1.5 rounded-md border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Deactivate</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 whitespace-nowrap">
+                  <div class="flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCF4NfWUJ8O0xdpdwpYNcYoNR0cHwHE8n6KCjbAt0sGzhJe7a-ilnz-jgeRpPUC8Vk6OZpjvG77pKQUYsI3pe06Iag7UP66PNHynpRJryQSVieikaRnMfrMozoxBhgSqn9cdhyU--FRJ9tN_TwO0iBv_NQjb8ckw4Ll6i-_bPQCvFZPk39LFeMuxLZjxly_8A5v4gLOJP-qMInJLGDEUD5cs0lHH1eUeG2Kjx7bJRomQo3onGk" alt="Dr. Meera Iyer" class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0">
+                    <div>
+                      <p class="font-label text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">Dr. Meera Iyer</p>
+                      <p class="font-mono text-label-sm text-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">DOC-1114</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4 whitespace-nowrap">
+                  <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Pediatric Cardiologist</p>
+                  <p class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">MD, FACC</p>
+                </td>
+                <td class="py-3.5 px-4 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-md">7 yrs</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-md">₹450</td>
+                <td class="py-3.5 px-4 font-body text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Tue, Thu, Sat · 10:00–15:00</td>
+                <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Inactive</span></td>
+                <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-2">
+                    <a href="../dept-admin-doctor-details/DeptDoctorDetails.html" class="px-2.5 py-1.5 rounded-md border border-outline-variant font-label text-label-sm text-on-surface" data-design-text-token="label-sm">View</a>
+                    <a href="../dept-admin-doctor-edit/EditDoctor.html" class="px-2.5 py-1.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Edit</a>
+                    <button type="button" class="px-2.5 py-1.5 rounded-md bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">Activate</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 whitespace-nowrap">
+                  <div class="flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzlpDZzmISkM8s2UisK_kaLRGMx1jTsVnrXz3N172XnBWEkfzQM0Ac9y2oJQlzrhuzl9EvEwaYNvVMFOau9pIEJiZK1ywv7_rnQ-dccyXAjpKr1Q0_agpCVH6XcGYiA1aOlDkhq-xhb-xmGonmUlC6XNaki97V1THG_LBO_M4Ionnd0M-gHqDnX5d1OgVF_w1XZW8NZKji7jpxs_-6tExp_xPTm9WuWpfgxKLi3eeaXIiHIkdQ" alt="Dr. Vikram Hegde" class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0">
+                    <div>
+                      <p class="font-label text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">Dr. Vikram Hegde</p>
+                      <p class="font-mono text-label-sm text-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">DOC-1149</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4 whitespace-nowrap">
+                  <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Cardiac Rehab Specialist</p>
+                  <p class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">MS, Cardiac Rehab</p>
+                </td>
+                <td class="py-3.5 px-4 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-md">10 yrs</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-md">₹550</td>
+                <td class="py-3.5 px-4 font-body text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Mon–Sat · 10:00–16:00</td>
+                <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">Active</span></td>
+                <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-2">
+                    <a href="../dept-admin-doctor-details/DeptDoctorDetails.html" class="px-2.5 py-1.5 rounded-md border border-outline-variant font-label text-label-sm text-on-surface" data-design-text-token="label-sm">View</a>
+                    <a href="../dept-admin-doctor-edit/EditDoctor.html" class="px-2.5 py-1.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Edit</a>
+                    <button type="button" class="px-2.5 py-1.5 rounded-md border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Deactivate</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — SwiftMed</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1976D2',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#00315F',
+        'primary-hover': '#005FAF',
+        'secondary': '#14B8A6',
+        'on-secondary': '#00201C',
+        'secondary-container': '#E6FAF7',
+        'on-secondary-container': '#003731',
+        'accent': '#22C55E',
+        'on-accent': '#002109',
+        'accent-container': '#E8F9EE',
+        'on-accent-container': '#003915',
+        'emergency': '#DC2626',
+        'on-emergency': '#FFFFFF',
+        'emergency-container': '#FFEDEA',
+        'on-emergency-container': '#690005',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#512400',
+        'surface': '#FFFFFF',
+        'on-surface': '#172B4D',
+        'surface-secondary': '#F0F7FF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#EFF4FB',
+        'surface-container-high': '#E2ECF8',
+        'on-surface-variant': '#414E66',
+        'outline': '#717E95',
+        'outline-variant': '#DDE5F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Public Navigation -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-6">
+        <a href="../public-home/HomePage.html" class="flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">local_hospital</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-on-surface leading-none" data-design-text-token="title-lg">SwiftMed</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Smart Healthcare</span>
+          </div>
+        </a>
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-6">
+          <a href="../public-home/HomePage.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary" data-design-text-token="label-lg">Home</a>
+          <a href="../public-about/AboutUs.html" class="font-label text-label-lg text-primary border-b-2 border-primary py-1" data-design-text-token="label-lg">About</a>
+          <a href="../public-hospitals/HospitalsDirectory.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary" data-design-text-token="label-lg">Hospitals</a>
+          <a href="../public-departments/MedicalDepartments.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary" data-design-text-token="label-lg">Departments</a>
+          <a href="../public-doctors/FindDoctors.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary" data-design-text-token="label-lg">Find Doctors</a>
+          <a href="../public-contact/ContactUs.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary" data-design-text-token="label-lg">Contact</a>
+        </nav>
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="../public-login/PortalLoginSelection.html" class="px-4 py-2.5 rounded-md text-primary border border-outline-variant hover:bg-primary-container font-label text-label-lg" data-design-text-token="label-lg">Login</a>
+          <a href="../public-register/PatientRegistration.html" class="hidden sm:inline-flex px-4 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">Register</a>
+          <a href="../public-emergency/EmergencyAssistance.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-emergency text-on-emergency hover:opacity-90 font-label text-label-lg shadow-sm">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">emergency</span>
+            <span data-design-text-token="label-lg">Emergency</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <section class="bg-surface-secondary border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 flex flex-col gap-5">
+            <span class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">Our Mission</span>
+            <h1 class="font-display text-display-lg-mobile lg:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Bridging Rural &amp; Urban Healthcare With Speed and Compassion</h1>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              SwiftMed was built for families in rural and remote communities who face long travel times, unclear doctor availability, and delayed emergency response. We connect patients, doctors, hospitals, and ambulance teams on one simple, reliable network.
+            </p>
+          </div>
+          <div class="lg:col-span-5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAZlW1wroejhWglgxuG8znSI1loFd5T9Ev838LfvJaV34VqSTR9vygxxSoqXETunwdiSWyjv92hj1oov88SmBiyy0JrI4Cop62Z6BtmafdW5Go0iVSc8oB2cAHVti25cVAsbjvI4dHbkBmzDIeBpyykHlFt50B-QaIr664Fwnd9yWX2zMYnfyP0Gjpgln-LK_mz9Iu57P2u1Rosrkg8WOQDrYkIlRbOX23cifCHyZFGowKhLjXAHGc_xQ" alt="SwiftMed doctor with rural patient family" class="w-full h-72 object-cover rounded-xl border border-outline-variant shadow-sm">
+          </div>
+        </div>
+      </section>
+
+      <!-- Impact Metrics -->
+      <section class="max-w-7xl mx-auto px-6 py-14">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-surface-container-low rounded-lg border border-outline-variant p-6 flex flex-col gap-1">
+            <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">42+</span>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Partner Hospitals &amp; Clinics</span>
+          </div>
+          <div class="bg-surface-container-low rounded-lg border border-outline-variant p-6 flex flex-col gap-1">
+            <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">310+</span>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Verified Specialists</span>
+          </div>
+          <div class="bg-surface-container-low rounded-lg border border-outline-variant p-6 flex flex-col gap-1">
+            <span class="font-headline text-headline-md text-on-secondary-container tabular-nums" data-design-text-token="headline-md">8 min</span>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Avg. Ambulance Dispatch</span>
+          </div>
+          <div class="bg-surface-container-low rounded-lg border border-outline-variant p-6 flex flex-col gap-1">
+            <span class="font-headline text-headline-md text-on-accent-container tabular-nums" data-design-text-token="headline-md">24/7</span>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Kannada &amp; English AI Support</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 Connected Portals -->
+      <section class="bg-surface-secondary border-t border-outline-variant">
+        <div class="max-w-7xl mx-auto px-6 py-16">
+          <h2 class="font-headline text-headline-md text-on-surface mb-8" data-design-text-token="headline-md">One Unified Healthcare Ecosystem</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-surface rounded-lg border border-outline-variant p-6 flex flex-col gap-3">
+              <span class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">personal_injury</span></span>
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Patients</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Simple doctor search, digital prescriptions, billing, and one-tap ambulance requests.</p>
+            </div>
+            <div class="bg-surface rounded-lg border border-outline-variant p-6 flex flex-col gap-3">
+              <span class="w-11 h-11 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">stethoscope</span></span>
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Doctors</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Manage weekly schedules, patient consultations, and instant digital prescriptions.</p>
+            </div>
+            <div class="bg-surface rounded-lg border border-outline-variant p-6 flex flex-col gap-3">
+              <span class="w-11 h-11 rounded-md bg-accent-container text-on-accent-container flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">domain</span></span>
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Department Admins</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Coordinate doctors, ICU beds, ward availability, and department emergencies.</p>
+            </div>
+            <div class="bg-surface rounded-lg border border-outline-variant p-6 flex flex-col gap-3">
+              <span class="w-11 h-11 rounded-md bg-emergency-container text-on-emergency-container flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">ambulance</span></span>
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Emergency Teams</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Live GPS tracking, 112 escalation, and real-time ambulance dispatch coordination.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-surface-container-low border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-xl" aria-hidden="true">local_hospital</span></div>
+            <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">SwiftMed</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Smart Healthcare &amp; Medical Emergency Management System serving rural and urban families.</p>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Quick Links</h3>
+          <a href="../public-hospitals/HospitalsDirectory.html" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Hospitals Directory</a>
+          <a href="../public-doctors/FindDoctors.html" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Find Doctors</a>
+          <a href="../public-emergency/EmergencyAssistance.html" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Emergency Assistance</a>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">User Portals</h3>
+          <a href="../public-login/PortalLoginSelection.html" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Patient Portal</a>
+          <a href="../public-login/PortalLoginSelection.html" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Doctor Portal</a>
+          <a href="../public-login/PortalLoginSelection.html" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Admin Portals</a>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">24/7 Helpline</h3>
+          <p class="font-mono text-mono-md text-emergency tabular-nums" data-design-text-token="mono-md">Emergency: 112 / 108</p>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">care@swiftmed.health</p>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Mysuru &amp; Rural Karnataka Network</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
